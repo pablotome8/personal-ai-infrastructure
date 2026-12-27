@@ -1,0 +1,28 @@
+name: personal-ai-lab
+services:
+  panel:
+    profiles: [monitor]
+    image: henrygd/beszel@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2 # 0.21.2
+    ports:
+      - "127.0.0.1:${PANEL_PORT:-18090}:8090"
+    volumes:
+      - panel:/beszel_data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+  recovery:
+    profiles: [backup]
+    image: restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    entrypoint: ["/bin/sh", "-eu", "/ensayo.sh"]
+    volumes:
+      - ./laboratorio/ensayo.sh:/ensayo.sh:ro
+volumes:
+  panel:
