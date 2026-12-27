@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial en español para coordinar asistentes de IA, preparar un servidor personal y ensayar una restauración cifrada con datos de prueba.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Infraestructura personal de IA · Guía y laboratorio</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="parte.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inicio">Saltar al contenido</a>
+<header><nav aria-label="Principal"><a class="brand" href="#inicio"><span aria-hidden="true">⌘</span> Personal AI Infrastructure</a><a href="#guias">Guías</a><a href="#prueba">Probar</a><a href="https://github.com/pablotome8/personal-ai-infrastructure">GitHub ↗</a></nav></header>
+<main id="inicio">
+<section class="hero">
+<div><p class="label">Guía de campo &nbsp; / &nbsp; Edición en español</p>
+<h1>Tu proyecto,<br>varios <em>asistentes.</em></h1>
+<p class="intro">Pasa de un agente a otro sin perder el contexto. Empieza en tu portátil y añade un servidor privado cuando lo necesites.</p>
+<div class="links"><a class="button" href="#guias">Elegir recorrido ↓</a><a href="https://github.com/pablotome8/personal-ai-infrastructure/archive/refs/heads/main.zip">Descargar ZIP</a></div></div>
+<figure>
+<svg viewBox="0 0 360 320" role="img" aria-labelledby="mapa">
+<title id="mapa">El escritorio y el móvil conectan con T3 Code para trabajar con Git y con Hermes para consultar el estado de los servicios.</title>
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#466257"/></pattern></defs>
+<rect width="360" height="320" rx="18" fill="url(#grid)"/>
+<path d="M180 76V105H95V133M180 105H265V133M95 191V238M265 191V238" stroke="#90eec5" stroke-width="2" fill="none"/>
+<g fill="#90eec5"><circle cx="180" cy="105" r="5"/><circle cx="95" cy="215" r="4"/><circle cx="265" cy="215" r="4"/></g>
+<rect x="73" y="24" width="214" height="52" rx="10" fill="#c6f6aa"/>
+<g fill="#1c3934" stroke="#7ab999"><rect x="24" y="133" width="142" height="58" rx="10"/><rect x="194" y="133" width="142" height="58" rx="10"/><rect x="24" y="238" width="142" height="52" rx="10"/><rect x="194" y="238" width="142" height="52" rx="10"/></g>
+<g text-anchor="middle" fill="#fbfff9" font-size="16" font-family="system-ui"><text x="180" y="56" fill="#102f26">Escritorio y móvil</text><text x="95" y="157">T3 Code</text><text x="265" y="157">Hermes</text><g font-size="12" fill="#a9dbc9"><text x="95" y="176">Desarrollo</text><text x="265" y="176">Asistente personal</text></g><text x="95" y="270">Git y reglas</text><text x="265" y="270">Estado local</text></g>
+</svg><figcaption>01 / Dos funciones en una red privada</figcaption></figure>
+</section>
+<section id="guias"><p class="label">01 — Recorridos</p><h2>¿Qué quieres montar?</h2>
+<div class="cards">
+<article><small>01 / Portátil</small><h3>Cambiar de agente</h3><p>Dos conversaciones, una rama y una tarea pendiente. Comprueba qué necesita el segundo asistente para continuar.</p>
+<a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/01-escritorio.md">Probar el relevo ↗</a></article>
+<article><small>02 / Red privada</small><h3>Trabajar en remoto</h3><p>Deja el proyecto en un equipo propio. Accede desde el móvil y conserva el control sobre los permisos.</p>
+<a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/02-servidor.md">Preparar el servidor ↗</a>
+<a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/03-t3.md">Configurar T3 Code ↗</a></article>
+<article><small>03 / Operación</small><h3>Cuidar los servicios</h3><p>Separa los avisos cotidianos de las alertas críticas y prueba que puedes recuperar tus archivos.</p>
+<a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/04-hermes.md">Introducir Hermes ↗</a>
+<a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/05-monitorizacion.md">Observar el servidor ↗</a>
+<a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/06-copias.md">Ensayar la recuperación ↗</a></article>
+</div></section>
+<section id="prueba"><div><p class="label">02 — Laboratorio interactivo</p><h2>¿Qué diría el parte diario?</h2><p>Cambia los datos de prueba. Los fallos aparecen primero y la información ausente queda marcada. Todo se calcula en esta página, sin modelos ni cuentas.</p>
+<noscript>Activa JavaScript para cambiar la simulación o descarga el ejemplo en Python.</noscript>
+<fieldset disabled><legend>Estado simulado</legend>
+<label>Copia<select><option>correcto</option><option>fallo</option><option>sin verificar</option></select></label>
+<label>Servidor<select><option>correcto</option><option selected>fallo</option><option>sin verificar</option></select></label>
+<label>Actualizaciones<select><option>correcto</option><option>fallo</option><option selected>sin verificar</option></select></label>
+</fieldset></div>
+<div class="terminal"><small>● &nbsp; SIMULACIÓN LOCAL</small><pre aria-live="polite" aria-atomic="true">Servidor · fallo
+Actualizaciones · sin verificar
+Copia · correcto</pre><a href="https://github.com/pablotome8/personal-ai-infrastructure#primera-prueba-sin-cuenta-de-ia">Repetir con Python ↗</a></div></section>
+<section><p class="label">03 — Antes de usar datos reales</p><h2>Decisiones que merece la pena revisar</h2>
+<div class="links"><a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/arquitectura.md">Arquitectura ↗</a><a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/seguridad.md">Seguridad ↗</a><a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/guias/costes.md">Costes y mantenimiento ↗</a></div></section>
+</main>
+<footer>Personal AI Infrastructure · <a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/LICENSE">Licencia MIT</a></footer>
+</body></html>

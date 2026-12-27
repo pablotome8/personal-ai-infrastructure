@@ -1,0 +1,46 @@
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#112f29; --green:#11664d; --line:#c8d6cc; --mint:#c6f6aa }
+body { margin:0; background:#fafaf5; color:var(--ink); font:1.04rem/1.6 system-ui,sans-serif }
+main,nav,footer { width:min(1120px,90%); margin:auto }
+header { border-bottom:1px solid var(--line) }
+nav,.links { display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap }
+nav { padding:1.2rem 0; font-size:.94rem }
+.brand { margin-right:auto; text-decoration:none; color:var(--ink) }
+.brand span { padding:.28rem .52rem; background:var(--ink); color:var(--mint); border-radius:8px; margin-right:.4rem }
+.skip { position:absolute; top:-100px; padding:1em; background:white }
+.skip:focus { top:0 }
+a { color:var(--green); font-weight:650; text-underline-offset:.25em }
+a:hover { text-decoration-thickness:3px }
+:focus-visible { outline:3px solid #d86730; outline-offset:4px }
+section { padding:clamp(3rem,6vw,5.5rem) 0; border-bottom:1px solid var(--line) }
+.hero,#prueba { display:grid; grid-template-columns:1.45fr 1fr; gap:5%; align-items:center }
+h1,h2 { font:normal clamp(3rem,6.6vw,5.55rem)/1 Georgia,serif; letter-spacing:-.05em; margin:.35em 0 }
+em { color:var(--green) }
+h2 { font-size:clamp(2.2rem,4vw,3.55rem); margin-bottom:.75em }
+h3 { line-height:1.22; font-size:1.38rem; margin:.7em 0 }
+.label,small,figcaption { font:600 .79rem/1.5 monospace; text-transform:uppercase; letter-spacing:.075em; color:var(--green) }
+.intro { max-width:32em; font-size:1.18rem }
+.links { margin-top:2rem }
+.button { padding:.85rem 1.3rem; background:var(--ink); color:white; border-radius:2rem; text-decoration:none }
+.button:hover { background:var(--green) }
+figure,.terminal { background:var(--ink); color:white; margin:0; padding:1.4rem; border-radius:1.5rem }
+figure svg { width:100%; display:block }
+figcaption { text-align:center; font-size:.72rem }
+figcaption,.terminal a,.terminal small { color:var(--mint) }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem }
+article { background:white; padding:1.5rem; border:1px solid var(--line); border-radius:1rem }
+article a { display:block; padding:.32rem 0 }
+fieldset { padding:0; margin-top:1.5rem; border:0; min-width:0 }
+legend { font-weight:700; margin-bottom:.4rem }
+label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.3rem; align-items:center; border-top:1px solid var(--line); padding:.6rem 0 }
+select { font:inherit; background:white; color:inherit; padding:.35rem; border:1px solid var(--green); border-radius:.4rem }
+pre { font:1rem/2 monospace; white-space:pre-wrap; overflow-wrap:anywhere; margin:2em 0 }
+footer { padding:2rem 0; font-size:.9rem }
+@media (max-width:850px) {
+  .hero,#prueba,.cards { grid-template-columns:1fr; gap:1.5rem }
+  figure { width:min(100%,420px); justify-self:center }
+  .brand { width:100% }
+  nav { gap:.8rem 1.4rem }
+  h1 { font-size:clamp(2.5rem,10vw,4.7rem) }
+  .terminal { min-width:0 }
+}
