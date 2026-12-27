@@ -1,12 +1,32 @@
 name: personal-ai-lab
 services:
   panel:
-    profiles: [monitor]
+    profiles: [monitor, metrics]
     image: henrygd/beszel@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2 # 0.21.2
+    restart: unless-stopped
     ports:
       - "127.0.0.1:${PANEL_PORT:-18090}:8090"
     volumes:
       - panel:/beszel_data
+      - socket:/beszel_socket
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+  agent:
+    profiles: [metrics]
+    image: henrygd/beszel-agent:0.21.2@sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a
+    restart: unless-stopped
+    network_mode: none
+    depends_on: [panel]
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      KEY: "${BESZEL_KEY:-}"
+      TOKEN: "${BESZEL_TOKEN:-}"
+    volumes:
+      - socket:/beszel_socket
+      - agent:/var/lib/beszel-agent
     logging:
       driver: json-file
       options:
@@ -26,3 +46,5 @@ services:
       - ./laboratorio/ensayo.sh:/ensayo.sh:ro
 volumes:
   panel:
+  socket:
+  agent:

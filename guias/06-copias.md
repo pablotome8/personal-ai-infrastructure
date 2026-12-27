@@ -1,26 +1,113 @@
-# 06 · Recuperar antes de confiar
+# Recuperación y copia diaria
 
-[Inicio](../README.md) · [Costes](costes.md)
+[Inicio](00-inicio.md) · [Siguiente · Validación](07-validacion.md)
 
-## Simulacro local
+## Simulacro opcional sin datos reales
 
-Desde la raíz, con Docker Compose y contenedores Linux, ejecuta el mismo comando en Bash o PowerShell 7.
+Desde la raíz del proyecto con Docker Compose y contenedores Linux, ejecuta `docker compose run --rm --no-deps recovery`. La primera vez se descarga una imagen. El ensayo usa una clave aleatoria y almacenamiento temporal sin red. La última línea debe decir «Restauración verificada byte a byte». Al salir no queda copia. El resto de esta guía usa Restic instalado en Debian.
 
-```sh
-docker compose run --rm --no-deps recovery
+## Prepara una carpeta de prueba
+
+**Servidor Debian, Bash, usuario normal.** El ejemplo solo respalda `~/datos-lab`. No protege bases de datos ni el resto del servidor. Para esta demostración usa la misma cuenta del parte de Hermes y solo archivos inventados. Antes de usar datos sensibles separa el usuario de copias del de los agentes y comparte únicamente el estado agregado.
+
+Empieza sin configuración previa de infra-lab ni carpeta datos-lab. Si ya existen, detente antes de escribir. Usa la misma sesión Bash para conservar las variables.
+
+```bash
+cd "$HOME/personal-ai-infrastructure"
+restic version
+umask 077
+mkdir "$HOME/datos-lab"
+( set -C; printf 'Ensayo de recuperación\n' > "$HOME/datos-lab/nota.txt" )
+mkdir -p "$HOME/.config/infra-lab" "$HOME/.local/lib/infra-lab" "$HOME/.config/systemd/user"
+install -m 700 servidor/copia.sh "$HOME/.local/lib/infra-lab/copia.sh"
+cfg="$HOME/.config/infra-lab"
+( set -C; openssl rand -hex 32 > "$cfg/clave" )
 ```
 
-La primera ejecución descarga una imagen. Después el [ensayo](../laboratorio/ensayo.sh) se ejecuta sin red sobre almacenamiento temporal. Genera una clave aleatoria, crea un repositorio Restic, guarda una nota inventada, lee y verifica todos los bloques, restaura en otra carpeta y compara los bytes.
+Guarda una copia protegida de la clave y la información del destino fuera del servidor. Si pierdes la contraseña del repositorio, el proveedor no podrá recuperar su contenido.
 
-La última línea debe decir **Restauración verificada byte a byte**. Si falla, revisa el primer error. Un fallo de descarga de la imagen es distinto de un fallo de integridad. Al terminar desaparecen la clave y la copia de prueba. Este ejercicio no protege datos reales.
+## Elige un único destino
 
-## Preparar una copia real
+**Local para aprender.** Esta opción comparte disco con el origen y no cubre la pérdida del equipo.
 
-1. Haz inventario de datos irremplazables, configuración y credenciales de recuperación. Para bases de datos usa volcados coherentes o el procedimiento del motor.
-2. Define cuánto trabajo puedes perder y cuánto puedes tardar en volver a operar. Elige frecuencia, retención y una copia independiente según esos objetivos.
-3. Instala [Restic](https://restic.readthedocs.io/en/stable/) y elige [un destino compatible](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html). Separa credenciales de almacenamiento y contraseña de cifrado. Guarda fuera del servidor una copia protegida de las instrucciones y de las credenciales de recuperación.
-4. Empieza con una carpeta de prueba en un repositorio nuevo. Tras la copia, valida `restic snapshots` y `restic check`. Para leer bloques, usa `restic check --read-data` o grupos como `restic check --read-data-subset=1/20`. En almacenamiento remoto estas lecturas pueden consumir cuota. Avanza al grupo siguiente solo si el actual termina correctamente.
-5. Restaura una instantánea identificada en un directorio vacío separado. Compara contenido, permisos y funcionamiento de la aplicación. Mide cuánto tardaste y documenta qué faltó.
-6. Antes de excluir un binario, reconstruye la versión exacta y verifica que funciona. Simula cualquier cambio de retención con `restic forget --dry-run` y las opciones de retención que pretendas usar. No borres la única copia recuperable.
+```bash
+( set -C; printf '%s\n' "$HOME/repositorio-lab" > "$cfg/destino" )
+```
 
-Si una restauración falla, conserva el origen y la copia, registra el error sin credenciales y prueba desde un entorno limpio. No ejecutes una reparación destructiva como primer paso.
+**Alternativa con Backblaze B2.** Omite el bloque local. Crea un bucket privado exclusivo y una [clave de aplicación S3](https://www.backblaze.com/docs/cloud-storage-s3-compatible-app-keys) limitada a ese bucket, con acceso suficiente para listar, leer, escribir y gestionar los bloqueos del repositorio. Revisa costes y límites de descarga. En la ficha del bucket copia el endpoint S3 de la región. Se utilizará el formato de [Restic para S3](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html).
+
+```bash
+(
+  set -euC
+  umask 077
+  read -r -p 'Host S3 de B2 sin https ni barra final: ' host
+  read -r -p 'Nombre del bucket privado: ' bucket
+  [[ $host =~ ^s3[.][a-z0-9-]+[.]backblazeb2[.]com$ ]] || exit 1
+  [[ $bucket =~ ^[A-Za-z0-9-]+$ ]] || exit 1
+  read -rs -p 'Identificador de la clave de aplicación: ' id
+  echo
+  read -rs -p 'Clave de aplicación: ' secreto
+  echo
+  test -n "$id" && test -n "$secreto" || exit 1
+  printf 's3:https://%s/%s/infra-lab\n' "$host" "$bucket" > "$cfg/destino"
+  printf '%s\n' "$id" > "$cfg/b2-id"
+  printf '%s\n' "$secreto" > "$cfg/b2-key"
+)
+```
+
+## Guarda y restaura antes de programar
+
+Usa `init` únicamente para un destino nuevo. Para recuperar un repositorio existente, repón la configuración y comienza por `lista`. Para el ensayo nuevo ejecuta en orden y detente en el primer error.
+
+```bash
+copia="$HOME/.local/lib/infra-lab/copia.sh"
+bash "$copia" init
+bash "$copia" guardar
+bash "$copia" lista
+bash "$copia" verificar
+bash "$copia" recuperar
+```
+
+El último comando imprime una carpeta nueva. Introduce su ruta completa. Una ruta absoluta se recupera con su jerarquía original dentro de esa carpeta.
+
+```bash
+read -r -p 'Carpeta recuperada: ' recuperado
+cmp "$HOME/datos-lab/nota.txt" "$recuperado$HOME/datos-lab/nota.txt" && echo 'Contenido idéntico'
+python3 servidor/parte.py
+```
+
+El script recupera la última instantánea etiquetada infra-lab en un repositorio dedicado. Si el usuario o equipo ha cambiado, localiza la nota con `find "$recuperado" -name nota.txt`.
+
+## Señal de éxito opcional
+
+Si has preparado una comprobación diaria en la guía 05, guarda su URL estándar de Healthchecks. Omite este bloque si no deseas envíos. Solo se admite el dominio hc-ping.com y un UUID. Al guardar una copia se enviará una señal HTTPS sin adjuntar los archivos.
+
+```bash
+(
+  set -euC
+  umask 077
+  read -rs -p 'URL privada de señal de éxito: ' aviso
+  echo
+  printf '%s\n' "$aviso" > "$cfg/aviso"
+)
+```
+
+## Calendario del servidor
+
+Revisa los archivos de systemd antes de instalarlos. La prueba del servicio hace otra copia real. Habilita el temporizador únicamente si el resultado fue success. Se ejecuta a las 06:00 locales y puede recuperar una ejecución perdida al activarse.
+
+```bash
+install -m 600 servidor/infra-copia.service servidor/infra-copia.timer "$HOME/.config/systemd/user/"
+systemctl --user daemon-reload
+systemctl --user start infra-copia.service
+systemctl --user show infra-copia.service -p Result
+```
+
+```bash
+systemctl --user enable --now infra-copia.timer
+systemctl --user list-timers infra-copia.timer
+```
+
+Si falla, revisa `journalctl --user -u infra-copia.service -n 25` en privado. Una copia correcta con fallo posterior de señal puede aparecer como correcta en el parte. Contrasta también la unidad y Healthchecks. Para parar las siguientes ejecuciones usa `systemctl --user disable --now infra-copia.timer`.
+
+El ejemplo conserva todas las instantáneas. Mide el crecimiento y define retención antes de dejarlo funcionando indefinidamente. Simula cualquier cambio con `restic forget --dry-run` sobre el destino correcto. Leer bloques completos consume descargas. Conserva una copia independiente y valida desde otra máquina. Para bases de datos usa volcados coherentes del motor.

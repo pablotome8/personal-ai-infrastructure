@@ -1,0 +1,6 @@
+[Unit]
+Description=Copia cifrada de datos-lab
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/bin/bash %h/.local/lib/infra-lab/copia.sh guardar

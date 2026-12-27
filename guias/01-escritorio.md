@@ -6,6 +6,32 @@ Usa Git y un cliente de IA de tu elección, por ejemplo Codex, OpenCode o Antigr
 
 Lee [AGENTS.md](../ejemplo/AGENTS.md), la [skill de relevo](../ejemplo/skills/relevo/SKILL.md) y la [plantilla](../ejemplo/RELEVO.md). Si tu cliente no descubre instrucciones locales, adjúntalas manualmente. El ejemplo funciona sin instalar skills globales.
 
+## Crea la copia una sola vez
+
+Desde la carpeta del repositorio, si aún no has copiado el ejemplo, elige el bloque de tu plataforma. Si el destino existe, elige otra carpeta.
+
+**Linux con Bash**
+
+```bash
+test ! -e ../relevo-demo && cp -R ejemplo ../relevo-demo && cd ../relevo-demo && git init -b main
+```
+
+**Windows con PowerShell 7**
+
+```powershell
+if (Test-Path ../relevo-demo) { throw 'El destino ya existe' }
+Copy-Item ejemplo ../relevo-demo -Recurse -ErrorAction Stop
+Set-Location ../relevo-demo
+git init -b main
+```
+
+Abre relevo-demo como carpeta del editor. Confirma la ruta con `git rev-parse --show-toplevel`. Si nunca has configurado Git y solo vas a practicar, puedes usar una identidad ficticia exclusivamente en ese directorio.
+
+```sh
+git config --local user.name "Proyecto de ensayo"
+git config --local user.email "demo@ejemplo.invalid"
+```
+
 ## Conversación A
 
 > Crea index.html con tres libros inventados y autores distintos. Debe abrirse sin conexión, con HTML semántico. Deja pendiente el filtro por autor. Revisa lo que puedas probar y actualiza RELEVO.md siguiendo la receta de relevo.

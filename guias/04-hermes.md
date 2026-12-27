@@ -1,29 +1,49 @@
-# 04 · Un asistente personal con límites
+# Hermes y el parte diario
 
-[Inicio](../README.md) · [Siguiente · Monitorización](05-monitorizacion.md)
+[Inicio](00-inicio.md) · [Siguiente · Monitorización](05-monitorizacion.md)
 
-## Parte local sin modelo
+## Comprueba primero los datos locales
 
-Desde la raíz, ejecuta `uv run --no-project --python 3.12 python laboratorio/resumen.py laboratorio/estado.json`. El programa solo interpreta tres claves y tres estados. No conecta con el servidor ni consulta versiones. Si falta el archivo, las tres señales quedan sin verificar.
+En el servidor Debian con Bash usa la misma cuenta normal del ensayo. La web que estás leyendo no ejecuta estos comandos. Solo se ejecutarán cuando tú los instales.
 
-| Clave | Fuente real posible | Cuándo aceptar `ok` |
-| --- | --- | --- |
-| `backup` | Última ejecución del trabajo de copia | Resultado correcto dentro de la ventana prevista. |
-| `server` | Estado y hora del último informe del agente | Estado operativo y dato reciente. |
-| `updates` | Consultas de versión a fuentes oficiales | Todas las consultas esperadas se completaron. |
+```bash
+cd "$HOME/personal-ai-infrastructure"
+python3 servidor/parte.py
+```
 
-Genera esos campos mediante un proceso local de confianza. Para cada uno usa `failed` ante un fallo confirmado y `unknown` cuando falten datos. Comprueba antigüedad y zona horaria en el productor. El ejemplo no detecta por sí solo si un JSON está desfasado. Una actualización disponible no implica un servicio caído.
+- **Copia** lee el resultado del último intento del paso 06. Antes de configurarlo, o si han pasado más de 26 horas, debe indicar «sin verificar».
+- **Sistema** consulta `systemctl is-system-running`. Si está degradado, revisa `systemctl --failed`. Esto no comprueba cada contenedor.
+- **APT local** cuenta instalaciones previstas en `apt-get -s upgrade`. No instala nada ni califica la gravedad de cada cambio.
 
-## De la simulación a un resumen real
+## Configura un perfil
 
-1. Sigue la [instalación oficial de Hermes](https://hermesagent.com/docs/getting-started/installation) en un perfil de prueba. Revisa cualquier importación propuesta. Configura un proveedor con `hermes setup` y comprueba `hermes doctor`. Evita compartir la salida completa del diagnóstico.
-2. Lee el [ejemplo de SOUL.md](../ejemplo/SOUL.md). Integra solo las preferencias que quieras conservar. Mantén la revisión de nuevas skills. Deja correo, calendario y terminal fuera del ensayo.
-3. En una conversación sin herramientas pega solo las tres líneas del parte. Pide «Resume esta simulación, empieza por el fallo y distingue los datos ausentes». Debe mencionar el fallo del servidor sin afirmar que hay actualizaciones.
-4. Si necesitas programación, consulta `hermes cron create --help`. Usa una única tarea con hora local explícita, un script fijo y un destino privado verificado. Si solo quieres reenviar la salida, revisa el modo `--no-agent` disponible en tu versión. Para pasar datos reales al modelo, limita los conectores desde la configuración del trabajo.
-5. Comprueba el siguiente disparo con `hermes cron list`. Compara hora, resultado local, mensaje preparado, estado del envío y recepción en el dispositivo. Para detenerlo, pausa la tarea en Hermes y verifica que no haya otro planificador duplicado.
+Sigue la [instalación oficial](https://hermesagent.com/docs/getting-started/installation). Usa un perfil nuevo, revisa las importaciones y configura el proveedor con `hermes setup` si quieres conversar. Ejecuta `hermes doctor` en privado. Lee la plantilla de [SOUL.md](../ejemplo/SOUL.md) antes de incorporar preferencias. Conserva revisión humana para las nuevas habilidades.
 
-No automatices una entrada fija de demostración. Antes de habilitar envíos reales, sustituye el ejemplo por mediciones actuales, decide quién las recibirá y revisa cómo se verán en la pantalla bloqueada.
+Comprueba `hermes gateway status`. Si aún no tienes un servicio y quieres ejecución continua, revisa la [guía del gateway](https://hermesagent.com/docs/user-guide/messaging) y usa `hermes gateway install` y `hermes gateway start`. Confirma la zona horaria con `date -Is`.
 
-### Ampliación para cinco herramientas
+## Una sola tarea, sin llamadas al modelo
 
-Consulta Hermes mediante `hermes update --check`. Para T3 compara `t3 --version` con su publicación estable. Para Codex, OpenCode y Antigravity compara cada CLI con el canal usado para instalarla. Acepta solo nombres fijos y versiones validadas. Si una fuente cambia de formato o no responde, registra «sin verificar». Conserva localmente la fecha y el resultado de cada consulta. Así puedes omitir los resultados rutinarios del mensaje sin perder la prueba de ejecución.
+Revisa `hermes cron list` y `hermes cron create --help`. Si no ves `--no-agent`, consulta la [guía del planificador](https://hermesagent.com/docs/guides/cron-script-only). En el perfil predeterminado, desde la raíz de la copia en el servidor y si el nombre está libre, ejecuta el bloque una sola vez.
+
+```bash
+mkdir -p "$HOME/.hermes/scripts"
+install -m 700 servidor/parte.py "$HOME/.hermes/scripts/infra-parte.py"
+hermes cron create "30 8 * * *" --name "Parte de infraestructura" --script infra-parte.py --no-agent --deliver local
+hermes cron list
+```
+
+Anota el identificador de la tarea de las 08:30. El destino local guarda el resultado sin enviarlo a otra persona. Para probarla ahora ejecuta lo siguiente y espera al siguiente ciclo del gateway.
+
+```bash
+read -r -p 'Identificador del parte: ' tarea
+hermes cron run "$tarea"
+hermes cron list
+```
+
+Comprueba fecha, resultado y tres señales en la carpeta de salidas del perfil, normalmente `~/.hermes/cron/output/`. Si falta la salida, revisa el gateway y el directorio de scripts del perfil. Tras el paso 06 repite la prueba y contrasta el estado con el diario de systemd.
+
+## Entrega opcional
+
+Vincula un canal privado según la guía de mensajería. Revisa antes el destinatario, los remitentes autorizados y la vista de pantalla bloqueada. Para un chat personal de Telegram ya configurado y verificado, `hermes cron edit "$tarea" --deliver telegram` cambia la entrega. Para volver usa `hermes cron edit "$tarea" --deliver local`. Puedes detener el trabajo con `hermes cron pause "$tarea"`. Si cambias de terminal, vuelve a definir la variable con el identificador correcto.
+
+Evita incluir correos o códigos en el parte. El ejemplo cubre solo las tres señales anteriores. El correo, los calendarios y las consultas de versiones específicas de proveedores requieren integraciones independientes y permisos acotados.
