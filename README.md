@@ -1,10 +1,14 @@
 # Personal AI Infrastructure
 
-[Abrir la guía interactiva](https://pablotome8.github.io/personal-ai-infrastructure/) · [Descargar el laboratorio en ZIP](https://github.com/pablotome8/personal-ai-infrastructure/archive/refs/heads/main.zip)
+[Abrir la guía en el portfolio](https://pablotome8.github.io/personal-ai-infrastructure/) · [Descargar los ejemplos en ZIP](https://github.com/pablotome8/personal-ai-infrastructure/archive/refs/heads/main.zip)
 
 **Una guía en español para trabajar con varios asistentes, operar un servidor personal y comprobar que puedes recuperar tus datos.**
 
 Empieza con un portátil. Cambia de agente sin perder el hilo de un proyecto, prueba un parte de estado con datos ficticios y restaura un archivo desde una copia cifrada. Cuando tenga sentido, añade acceso remoto y automatizaciones.
+
+## [Empieza desde cero](guias/00-inicio.md)
+
+Sigue los pasos 00 a 07 para el montaje de referencia. El cliente puede usar Windows o Linux y el servidor usa Debian 13. Los recursos de la web son estáticos. Ejecutar los ejemplos solo utiliza los equipos y cuentas que tú configures.
 
 ## Elige tu recorrido
 
@@ -52,7 +56,7 @@ flowchart TD
     R -->|Resultado| C[Healthchecks]
 ```
 
-El diagrama es una arquitectura de referencia. El laboratorio ejecutable cubre un resumen local, un panel vacío y una restauración efímera. Las guías explican qué debes conectar en tu propia cuenta. Puedes usar cada módulo por separado.
+El perfil monitor arranca el panel. El perfil metrics añade el agente de Beszel tras configurar credenciales. El perfil backup es un simulacro aislado. La ruta de servidor incluye un parte determinista de Hermes y un temporizador de copia cifrada para una carpeta. Ejecuta las pruebas del parte con `uv run --no-project --python 3.12 python -B -m unittest discover -s servidor`. Termina con la [validación del día siguiente](guias/07-validacion.md).
 
 - [Arquitectura, decisiones y límites](guias/arquitectura.md)
 - [Seguridad y privacidad](guias/seguridad.md)
