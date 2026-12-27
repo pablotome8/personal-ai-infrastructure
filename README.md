@@ -1,5 +1,7 @@
 # Personal AI Infrastructure
 
+[Abrir la guía interactiva](https://pablotome8.github.io/personal-ai-infrastructure/) · [Descargar el laboratorio en ZIP](https://github.com/pablotome8/personal-ai-infrastructure/archive/refs/heads/main.zip)
+
 **Una guía en español para trabajar con varios asistentes, operar un servidor personal y comprobar que puedes recuperar tus datos.**
 
 Empieza con un portátil. Cambia de agente sin perder el hilo de un proyecto, prueba un parte de estado con datos ficticios y restaura un archivo desde una copia cifrada. Cuando tenga sentido, añade acceso remoto y automatizaciones.
