@@ -6,6 +6,10 @@
 
 Empieza con un portátil. Cambia de agente sin perder el hilo de un proyecto, prueba un parte de estado con datos ficticios y restaura un archivo desde una copia cifrada. Cuando tenga sentido, añade acceso remoto y automatizaciones.
 
+## [Caso práctico del servidor personal](https://pablotome8.github.io/personal-ai-infrastructure/#caso)
+
+Si el servidor se apaga, Hermes tampoco puede avisar. Por eso separé el resumen local de la señal externa de Healthchecks. El laboratorio permite revisar con datos ficticios [cómo se trata un dato ausente](servidor/test_parte.py) y [cómo se verifica una restauración](laboratorio/ensayo.sh) sin acceder al servidor privado.
+
 ## [Empieza desde cero](guias/00-inicio.md)
 
 Sigue los pasos 00 a 07 para el montaje de referencia. El cliente puede usar Windows o Linux y el servidor usa Debian 13. Los recursos de la web son estáticos. Ejecutar los ejemplos solo utiliza los equipos y cuentas que tú configures.

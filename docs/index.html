@@ -78,11 +78,12 @@
                 <div class="hero-main">
                     <a class="project-link" href="/#projects">← Volver a proyectos</a>
                     <h1>Infraestructura personal de IA</h1>
-                    <p class="hero-role">Una guía para montarla en tu propio equipo</p>
-                    <p class="hero-lead">Uso T3 Code para continuar proyectos con distintos asistentes y Hermes para recibir avisos. Te explico cómo separar ambos trabajos y comprobar que puedes recuperar los datos.</p>
+                    <p class="hero-role">Desarrollo remoto, alertas y recuperación de datos</p>
+                    <p class="hero-lead">Quería cambiar de asistente sin perder el hilo de un proyecto y enterarme si el propio servidor dejaba de responder. Así organicé mi entorno y las pruebas para reproducirlo.</p>
                     <div class="hero-actions">
                         <a class="btn-primary" href="#inicio">Empezar desde cero</a>
                         <a class="btn-secondary" href="#arquitectura">Ver arquitectura</a>
+                        <a class="project-link" href="https://github.com/pablotome8/personal-ai-infrastructure">Ver repositorio →</a>
                     </div>
                 </div>
                 <img src="images/projectInfra.svg" width="760" height="430" alt="El escritorio y el móvil acceden a T3 Code para el código y a Hermes para los avisos">
@@ -91,6 +92,7 @@
         <div class="section-container infra-layout">
             <nav class="infra-index" id="indice" aria-label="Índice de la guía">
                 <p>En esta guía</p>
+                <a href="#caso">Caso práctico</a>
                 <a href="#inicio">00 · Inicio</a>
                 <a href="#escritorio">01 · Escritorio</a>
                 <a href="#servidor">02 · Servidor privado</a>
@@ -105,6 +107,24 @@
                 <a href="#plantillas">Plantillas</a>
             </nav>
             <div class="infra-copy">
+<section id="caso">
+<span class="project-badge">Caso práctico</span>
+<h2>Qué ocurre si el servidor deja de responder</h2>
+<p>Desde el móvil consulto el resumen de Hermes. Si el servidor se apaga, también se apaga el asistente que tendría que avisarme. Por eso mantengo una señal externa independiente del resumen diario.</p>
+<h3>Tres decisiones de diseño</h3>
+<ul>
+<li><strong>Continuidad.</strong> Coordino los hilos con T3 Code y guardo los cambios y las decisiones técnicas en Git. Al cambiar de proveedor, el siguiente asistente puede revisar la rama y repetir las pruebas.</li>
+<li><strong>Alertas.</strong> Beszel recoge métricas y Hermes resume el estado local. Si una tarea deja de enviar su señal a Healthchecks, el aviso externo puede llegar aunque el servidor siga apagado.</li>
+<li><strong>Recuperación y coste.</strong> Cifro las copias con Restic y separo la verificación periódica del simulacro de restauración. Así puedo controlar las descargas y comprobar que el archivo recuperado es utilizable.</li>
+</ul>
+<h3>Cómo comprobarlo en tu equipo</h3>
+<p>El laboratorio público usa datos ficticios. La web es estática y no se conecta a mi servidor. Puedes inspeccionar el código o ejecutar las pruebas en tu equipo.</p>
+<ul>
+<li><a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/servidor/test_parte.py">Pruebas del resumen</a>. Una copia sin fecha válida aparece como «sin verificar». Un fallo de consulta no oculta los demás resultados.</li>
+<li><a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/laboratorio/ensayo.sh">Simulacro de restauración</a>. Un contenedor sin red crea una copia cifrada de una nota, la restaura en otra carpeta y compara los dos archivos byte a byte.</li>
+</ul>
+<p><a href="#inicio">Montar el entorno desde cero</a> · <a href="#copias">Ir a la prueba de recuperación</a></p>
+</section>
 <section id="inicio">
 <span class="project-badge">Paso 00</span>
 <h2>Empieza aquí</h2>
