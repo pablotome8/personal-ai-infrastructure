@@ -6,6 +6,8 @@
 
 Empieza con un portátil. Cambia de agente sin perder el hilo de un proyecto, prueba un parte de estado con datos ficticios y restaura un archivo desde una copia cifrada. Cuando tenga sentido, añade acceso remoto y automatizaciones.
 
+Las instrucciones están en [guias/](guias/) y los ejemplos en [ejemplo/](ejemplo/), [laboratorio/](laboratorio/) y [servidor/](servidor/). La [versión web](https://github.com/pablotome8/pablotome8.github.io/tree/main/personal-ai-infrastructure) se mantiene a mano en el portfolio. Si cambias un paso, actualiza también el apartado correspondiente de esa página.
+
 ## [Caso práctico del servidor personal](https://pablotome8.github.io/personal-ai-infrastructure/#caso)
 
 Si el servidor se apaga, Hermes tampoco puede avisar. Por eso separé el resumen local de la señal externa de Healthchecks. El laboratorio permite revisar con datos ficticios [cómo se trata un dato ausente](servidor/test_parte.py) y [cómo se verifica una restauración](laboratorio/ensayo.sh) sin acceder al servidor privado.
