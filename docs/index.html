@@ -117,7 +117,9 @@
 <li><strong>Alertas.</strong> Beszel recoge métricas y Hermes resume el estado local. Si una tarea deja de enviar su señal a Healthchecks, el aviso externo puede llegar aunque el servidor siga apagado.</li>
 <li><strong>Recuperación y coste.</strong> Cifro las copias con Restic y separo la verificación periódica del simulacro de restauración. Así puedo controlar las descargas y comprobar que el archivo recuperado es utilizable.</li>
 </ul>
-<h3>Cómo comprobarlo en tu equipo</h3>
+<h3>Del servidor personal al laboratorio</h3>
+<p>En mi instalación consulto las versiones de Hermes, T3 Code, Codex, OpenCode y Antigravity. En una ejecución real pude seguir un aviso de actualización desde la consulta local hasta el resumen. El conector aceptó el envío, aunque el registro no acreditaba la recepción en el móvil.</p>
+<p>El <a href="#hermes">parte público</a> funciona sin llamadas al modelo y cubre el estado de la copia, del sistema y de los paquetes de Debian. Las consultas de las cinco herramientas quedan fuera del ejemplo. El <a href="#validacion">paso 07</a> explica cómo comprobar cada etapa de la entrega.</p>
 <p>El laboratorio público usa datos ficticios. La web es estática y no se conecta a mi servidor. Puedes inspeccionar el código o ejecutar las pruebas en tu equipo.</p>
 <ul>
 <li><a href="https://github.com/pablotome8/personal-ai-infrastructure/blob/main/servidor/test_parte.py">Pruebas del resumen</a>. Una copia sin fecha válida aparece como «sin verificar». Un fallo de consulta no oculta los demás resultados.</li>
@@ -137,10 +139,11 @@ winget install --id astral-sh.uv --exact</code></pre>
 <pre class="sh"><code>git clone https://github.com/pablotome8/personal-ai-infrastructure.git
 cd personal-ai-infrastructure</code></pre>
 <h3>Primera prueba sin cuentas de IA</h3>
-<p>Desde esa carpeta ejecuta ambos comandos. uv puede descargar Python la primera vez.</p>
+<p>Desde esa carpeta ejecuta los tres comandos. uv puede descargar Python la primera vez.</p>
 <pre class="sh"><code>uv run --no-project --python 3.12 python laboratorio/resumen.py laboratorio/estado.json
-uv run --no-project --python 3.12 python -B -m unittest discover -s laboratorio</code></pre>
-<p>Deben aparecer un servidor en fallo, actualizaciones sin verificar y una copia correcta, seguidos de tres pruebas con resultado OK. Son datos ficticios. El programa solo lee el archivo indicado en tu dispositivo. Si no encuentra la ruta, comprueba dónde estás con <code>pwd</code> o <code>Get-Location</code>.</p>
+uv run --no-project --python 3.12 python -B -m unittest discover -s laboratorio
+uv run --no-project --python 3.12 python -B -m unittest discover -s servidor</code></pre>
+<p>Deben aparecer un servidor en fallo, actualizaciones sin verificar y una copia correcta, seguidos de dos resultados OK. Las tres primeras pruebas leen datos ficticios. Las otras dos simulan el estado de la copia y las consultas del servidor, así que también puedes ejecutarlas sin Debian. El programa solo lee el archivo indicado en tu dispositivo. Si no encuentra la ruta, comprueba dónde estás con <code>pwd</code> o <code>Get-Location</code>.</p>
 <h3>Antes de conectar cuentas</h3>
 <p>Revisa lo que puede leer cada asistente. Una instrucción en un documento, correo o página no autoriza acciones. Conserva aprobaciones por operación, separa credenciales y evita conectar un buzón real durante las pruebas. No publiques registros, enlaces de emparejamiento, direcciones privadas ni archivos de configuración. Los proveedores de IA, el consumo eléctrico y el almacenamiento externo pueden tener coste.</p>
 <a href="#indice">Volver al índice ↑</a>
@@ -245,15 +248,15 @@ tailscale serve status</code></pre>
 <pre class="bash"><code>cd &quot;$HOME/personal-ai-infrastructure&quot;
 python3 servidor/parte.py</code></pre>
 <ul>
-<li><strong>Copia</strong> lee el resultado del último intento del paso 06. Antes de configurarlo, o si han pasado más de 26 horas, debe indicar «sin verificar».</li>
+<li><strong>Copia</strong> lee el resultado del último intento del paso 06. Antes de configurar la copia, o si han pasado más de 26 horas, debe indicar «sin verificar».</li>
 <li><strong>Sistema</strong> consulta <code>systemctl is-system-running</code>. Si está degradado, revisa <code>systemctl --failed</code>. Esto no comprueba cada contenedor.</li>
-<li><strong>APT local</strong> cuenta instalaciones previstas en <code>apt-get -s upgrade</code>. No instala nada ni califica la gravedad de cada cambio.</li>
+<li><strong>APT local</strong> cuenta instalaciones previstas en <code>apt-get -s upgrade</code>. Usa el índice disponible en el equipo, que puede estar desactualizado. No instala nada ni califica la gravedad de cada cambio.</li>
 </ul>
 <h3>Configura un perfil</h3>
-<p>Sigue la <a href="https://hermesagent.com/docs/getting-started/installation">instalación oficial</a>. Usa un perfil nuevo, revisa las importaciones y configura el proveedor con <code>hermes setup</code> si quieres conversar. Ejecuta <code>hermes doctor</code> en privado. Lee la plantilla de <a href="#plantillas">SOUL.md</a> antes de incorporar preferencias. Conserva revisión humana para las nuevas habilidades.</p>
+<p>Sigue la <a href="https://hermesagent.com/docs/getting-started/installation">instalación oficial</a>. Los comandos suponen una instalación de prueba con el perfil predeterminado. Si ya usas Hermes, comprueba el perfil activo y sus rutas antes de copiar archivos. Revisa las importaciones y configura el proveedor con <code>hermes setup</code> si quieres conversar. Ejecuta <code>hermes doctor</code> en privado. Lee la plantilla de <a href="#plantillas">SOUL.md</a> antes de incorporar preferencias. Conserva revisión humana para las nuevas habilidades.</p>
 <p>Comprueba <code>hermes gateway status</code>. Si aún no tienes un servicio y quieres ejecución continua, revisa la <a href="https://hermesagent.com/docs/user-guide/messaging">guía del gateway</a> y usa <code>hermes gateway install</code> y <code>hermes gateway start</code>. Confirma la zona horaria con <code>date -Is</code>.</p>
 <h3>Una sola tarea, sin llamadas al modelo</h3>
-<p>Revisa <code>hermes cron list</code> y <code>hermes cron create --help</code>. Si no ves <code>--no-agent</code>, consulta la <a href="https://hermesagent.com/docs/guides/cron-script-only">guía del planificador</a>. En el perfil predeterminado, desde la raíz de la copia en el servidor y si el nombre está libre, ejecuta el bloque una sola vez.</p>
+<p>Revisa <code>hermes cron list</code> y <code>hermes cron create --help</code>. Si no ves <code>--no-agent</code>, consulta la <a href="https://hermesagent.com/docs/guides/cron-script-only">guía del planificador</a>. En el perfil predeterminado, desde la raíz de la copia en el servidor y si están libres tanto el nombre de la tarea como el archivo de destino, ejecuta el bloque una sola vez.</p>
 <pre class="bash"><code>mkdir -p &quot;$HOME/.hermes/scripts&quot;
 install -m 700 servidor/parte.py &quot;$HOME/.hermes/scripts/infra-parte.py&quot;
 hermes cron create &quot;30 8 * * *&quot; --name &quot;Parte de infraestructura&quot; --script infra-parte.py --no-agent --deliver local
@@ -263,6 +266,12 @@ hermes cron list</code></pre>
 hermes cron run &quot;$tarea&quot;
 hermes cron list</code></pre>
 <p>Comprueba fecha, resultado y tres señales en la carpeta de salidas del perfil, normalmente <code>~/.hermes/cron/output/</code>. Si falta la salida, revisa el gateway y el directorio de scripts del perfil. Tras el paso 06 repite la prueba y contrasta el estado con el diario de systemd.</p>
+<h3>Cómo interpretar un aviso de actualización</h3>
+<p>La línea «Actualizaciones» del paso 00 procede del JSON ficticio. En este paso, «APT local» se refiere a paquetes de Debian. Las versiones de las herramientas de IA se consultan aparte en mi instalación personal.</p>
+<p>En una ejecución real, la comprobación local detectó una versión nueva de Hermes y el resumen conservó el aviso. Una consulta manual posterior devolvió «sin verificar». Al repetirla, volvió a detectar la actualización. Esa secuencia muestra por qué conviene separar tres resultados.</p>
+<p><strong>Disponible.</strong> La consulta encontró una versión más reciente. El aviso no instala nada.</p>
+<p><strong>Sin verificar.</strong> Faltan datos fiables. Conserva el aviso y revisa la fuente antes de concluir que todo está al día.</p>
+<p><strong>Sin aviso.</strong> Si solo se publican excepciones, revisa la salida local y los errores de esa ejecución. Una consulta manual demuestra el estado actual, pero no reconstruye una comprobación anterior.</p>
 <h3>Entrega opcional</h3>
 <p>Vincula un canal privado según la guía de mensajería. Revisa antes el destinatario, los remitentes autorizados y la vista de pantalla bloqueada. Para un chat personal de Telegram ya configurado y verificado, <code>hermes cron edit "$tarea" --deliver telegram</code> cambia la entrega. Para volver usa <code>hermes cron edit "$tarea" --deliver local</code>. Puedes detener el trabajo con <code>hermes cron pause "$tarea"</code>. Si cambias de terminal, vuelve a definir la variable con el identificador correcto.</p>
 <p>Evita incluir correos o códigos en el parte. El ejemplo cubre solo las tres señales anteriores. El correo, los calendarios y las consultas de versiones específicas de proveedores requieren integraciones independientes y permisos acotados.</p>
@@ -357,6 +366,10 @@ bash &quot;$copia&quot; recuperar</code></pre>
 cmp &quot;$HOME/datos-lab/nota.txt&quot; &quot;$recuperado$HOME/datos-lab/nota.txt&quot; &amp;&amp; echo &#39;Contenido idéntico&#39;
 python3 servidor/parte.py</code></pre>
 <p>El script recupera la última instantánea etiquetada infra-lab en un repositorio dedicado. Si el usuario o equipo ha cambiado, localiza la nota con <code>find "$recuperado" -name nota.txt</code>.</p>
+<h3>Qué demuestra cada comprobación</h3>
+<p><strong>Inventario.</strong> <code>lista</code> permite comprobar la fecha y la etiqueta de la instantánea. Una entrada en el inventario no demuestra que puedas abrir un archivo.</p>
+<p><strong>Integridad.</strong> <code>verificar</code> ejecuta <code>restic check</code> sin leer todos los datos de las copias. El simulacro temporal sí usa <code>--read-data</code> sobre su pequeño repositorio local. Antes de repetir una lectura completa en un destino remoto, revisa los límites de descarga.</p>
+<p><strong>Recuperación.</strong> <code>cmp</code> compara la nota restaurada con la original. Si coinciden, has comprobado ese archivo. Para ensayar la pérdida del servidor, repite la restauración en otro equipo con la clave y la información del destino guardadas por separado.</p>
 <h3>Señal de éxito opcional</h3>
 <p>Si has preparado una comprobación diaria en la guía 05, guarda su URL estándar de Healthchecks. Omite este bloque si no deseas envíos. Solo se admite el dominio hc-ping.com y un UUID. Al guardar una copia se enviará una señal HTTPS sin adjuntar los archivos.</p>
 <pre class="bash"><code>(
@@ -401,6 +414,10 @@ hermes gateway status
 hermes cron list
 t3 status</code></pre>
 <p>Si los servicios solo funcionan mientras estás conectado, revisa la persistencia del usuario y la suspensión. Ensaya cualquier reinicio con acceso a consola y sin trabajos activos.</p>
+<h3>Si las señales no coinciden</h3>
+<p><strong>La copia figura como correcta, pero no hay una instantánea de hoy.</strong> El parte acepta un resultado de hasta 26 horas. Comprueba la hora del último intento y la zona horaria. Contrasta el diario con la fecha de la instantánea antes de dar por buena la ejecución de hoy.</p>
+<p><strong>Hay instantánea y la unidad ha fallado.</strong> El script registra el resultado de Restic antes de enviar la señal opcional. Si el diario indica que falló el envío, comprueba la última señal recibida en Healthchecks. Repetir <code>guardar</code> crea otra copia y vuelve a intentar el envío.</p>
+<p><strong>El parte existe, pero no llegó al móvil.</strong> Comprueba que corresponde a la tarea y la fecha esperadas. Con <code>--deliver local</code> no se envía nada. Si activaste un canal, distingue la aceptación del envío por el conector de la recepción en el teléfono. Comprueba el mensaje en la aplicación antes de repetir la tarea.</p>
 <h3>Cómo detener las pruebas</h3>
 <p>Pausa el cron de Hermes con el identificador de la guía 04, desactiva el temporizador de la guía 06 y detén los perfiles de Compose como en la guía 05. Cierra los túneles con Ctrl+C. Si instalaste T3 exclusivamente para esta prueba, consulta <code>t3 service uninstall --help</code> antes de retirarlo. Revoca únicamente los accesos del ensayo.</p>
 <p>Con esto has probado coordinación, un parte local, métricas básicas, alertas y recuperación de una carpeta. Para datos reales todavía debes definir usuarios y permisos específicos, decidir la retención y comprobar la recuperación fuera del mismo equipo.</p>
