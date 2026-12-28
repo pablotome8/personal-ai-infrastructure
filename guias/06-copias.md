@@ -78,6 +78,14 @@ python3 servidor/parte.py
 
 El script recupera la última instantánea etiquetada infra-lab en un repositorio dedicado. Si el usuario o equipo ha cambiado, localiza la nota con `find "$recuperado" -name nota.txt`.
 
+## Qué demuestra cada comprobación
+
+**Inventario.** `lista` permite comprobar la fecha y la etiqueta de la instantánea. Una entrada en el inventario no demuestra que puedas abrir un archivo.
+
+**Integridad.** `verificar` ejecuta `restic check` sin leer todos los datos de las copias. El simulacro temporal sí usa `--read-data` sobre su pequeño repositorio local. Antes de repetir una lectura completa en un destino remoto, revisa los límites de descarga.
+
+**Recuperación.** `cmp` compara la nota restaurada con la original. Si coinciden, has comprobado ese archivo. Para ensayar la pérdida del servidor, repite la restauración en otro equipo con la clave y la información del destino guardadas por separado.
+
 ## Señal de éxito opcional
 
 Si has preparado una comprobación diaria en la guía 05, guarda su URL estándar de Healthchecks. Omite este bloque si no deseas envíos. Solo se admite el dominio hc-ping.com y un UUID. Al guardar una copia se enviará una señal HTTPS sin adjuntar los archivos.

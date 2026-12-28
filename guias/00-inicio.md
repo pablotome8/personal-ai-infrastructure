@@ -20,14 +20,15 @@ cd personal-ai-infrastructure
 
 ## Primera prueba sin cuentas de IA
 
-Desde esa carpeta ejecuta ambos comandos. uv puede descargar Python la primera vez.
+Desde esa carpeta ejecuta los tres comandos. uv puede descargar Python la primera vez.
 
 ```sh
 uv run --no-project --python 3.12 python laboratorio/resumen.py laboratorio/estado.json
 uv run --no-project --python 3.12 python -B -m unittest discover -s laboratorio
+uv run --no-project --python 3.12 python -B -m unittest discover -s servidor
 ```
 
-Deben aparecer un servidor en fallo, actualizaciones sin verificar y una copia correcta, seguidos de tres pruebas con resultado OK. Son datos ficticios. El programa solo lee el archivo indicado en tu dispositivo. Si no encuentra la ruta, comprueba dónde estás con `pwd` o `Get-Location`.
+Deben aparecer un servidor en fallo, actualizaciones sin verificar y una copia correcta, seguidos de dos resultados OK. Las tres primeras pruebas leen datos ficticios. Las otras dos simulan el estado de la copia y las consultas del servidor, así que también puedes ejecutarlas sin Debian. El programa solo lee el archivo indicado en tu dispositivo. Si no encuentra la ruta, comprueba dónde estás con `pwd` o `Get-Location`.
 
 ## Antes de conectar cuentas
 

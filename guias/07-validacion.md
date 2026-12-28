@@ -28,6 +28,14 @@ t3 status
 
 Si los servicios solo funcionan mientras estás conectado, revisa la persistencia del usuario y la suspensión. Ensaya cualquier reinicio con acceso a consola y sin trabajos activos.
 
+## Si las señales no coinciden
+
+**La copia figura como correcta, pero no hay una instantánea de hoy.** El parte acepta un resultado de hasta 26 horas. Comprueba la hora del último intento y la zona horaria. Contrasta el diario con la fecha de la instantánea antes de dar por buena la ejecución de hoy.
+
+**Hay instantánea y la unidad ha fallado.** El script registra el resultado de Restic antes de enviar la señal opcional. Si el diario indica que falló el envío, comprueba la última señal recibida en Healthchecks. Repetir `guardar` crea otra copia y vuelve a intentar el envío.
+
+**El parte existe, pero no llegó al móvil.** Comprueba que corresponde a la tarea y la fecha esperadas. Con `--deliver local` no se envía nada. Si activaste un canal, distingue la aceptación del envío por el conector de la recepción en el teléfono. Comprueba el mensaje en la aplicación antes de repetir la tarea.
+
 ## Cómo detener las pruebas
 
 Pausa el cron de Hermes con el identificador de la guía 04, desactiva el temporizador de la guía 06 y detén los perfiles de Compose como en la guía 05. Cierra los túneles con Ctrl+C. Si instalaste T3 exclusivamente para esta prueba, consulta `t3 service uninstall --help` antes de retirarlo. Revoca únicamente los accesos del ensayo.
